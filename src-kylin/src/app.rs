@@ -3011,6 +3011,10 @@ mod tests {
         next_elon.cat_breed = "elon".to_string();
         assert!(should_cancel_handover_stage_on_settings_change(&prev, &next_elon));
 
+        let mut next_elon_tux = prev.clone();
+        next_elon_tux.cat_breed = "elon-tux".to_string();
+        assert!(should_cancel_handover_stage_on_settings_change(&prev, &next_elon_tux));
+
         let mut next_scale = prev.clone();
         next_scale.cat_breed = "orange".to_string();
         next_scale.scale = 1.2;

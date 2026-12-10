@@ -360,7 +360,7 @@ export function resolveCustomSkin(raw: CatSkinConfig): ResolvedSkin {
 
 export function isSpritePetId(id?: string | null): boolean {
   const clean = (id || '').trim();
-  return clean === 'dafeiyu' || clean === 'zzm' || clean === 'elon';
+  return clean === 'dafeiyu' || clean === 'zzm' || clean === 'elon' || clean === 'elon-tux';
 }
 
 export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
@@ -373,6 +373,16 @@ export const DEFAULT_BUILTIN_CATS: CatSkinConfig[] = [
     eyeColorTop: '#e84c3d',
     accentColor: '#e84c3d',
     accentSideColor: '#b52b20',
+  },
+  {
+    id: 'elon-tux',
+    name: '西装马斯克',
+    emoji: '🎩',
+    builtin: true,
+    furColor: '#18181b',
+    eyeColorTop: '#e5c068',
+    accentColor: '#e5c068',
+    accentSideColor: '#a68232',
   },
   {
     id: 'zzm',

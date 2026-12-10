@@ -242,7 +242,7 @@ pub fn sanitize_cat_id(raw: &str) -> String {
 }
 
 pub fn is_sprite_pet(id: &str) -> bool {
-    matches!(id.trim(), "dafeiyu" | "zzm" | "elon")
+    matches!(id.trim(), "dafeiyu" | "zzm" | "elon" | "elon-tux")
 }
 
 pub fn builtin_cats() -> Vec<CatSkinConfig> {
@@ -288,6 +288,49 @@ pub fn builtin_cats() -> Vec<CatSkinConfig> {
             arm_crease_color: None,
             accent_color: Some("#e84c3d".to_string()),
             accent_side_color: Some("#b52b20".to_string()),
+            ..Default::default()
+        },
+        CatSkinConfig {
+            id: "elon-tux".to_string(),
+            name: "西装马斯克".to_string(),
+            emoji: Some("🎩".to_string()),
+            builtin: true,
+            fur_color: "#18181b".to_string(),
+            fur_secondary_color: Some("#f8fafc".to_string()),
+            outline_color: Some("#09090b".to_string()),
+            leg_line_color: None,
+            pattern: Some("solid".to_string()),
+            mask_color: None,
+            forehead_bridge_color: None,
+            flank_color: None,
+            belly_bib_color: None,
+            stripe_color: None,
+            calico_patch_color: None,
+            ear_outer_color: None,
+            ear_tip_color: None,
+            ear_inner_color: None,
+            ear_tuft_color: None,
+            tail_color: None,
+            tail_tip_color: None,
+            tail_fluffy: Some(false),
+            tail_stripes: Some(false),
+            eye_color_top: "#e5c068".to_string(),
+            eye_color_bottom: Some("#f7df9c".to_string()),
+            pupil_color: Some("#1a1514".to_string()),
+            eye_catchlight: Some(true),
+            eye_rim_color: None,
+            squint_color: Some("#1a1514".to_string()),
+            squint_glow_color: None,
+            nose_color: None,
+            mouth_color: None,
+            blush_color: None,
+            whisker_color: None,
+            arm_color: Some("#161618".to_string()),
+            paw_color: Some("#f2c9b4".to_string()),
+            paw_outline_color: Some("#3d2e28".to_string()),
+            arm_crease_color: None,
+            accent_color: Some("#e5c068".to_string()),
+            accent_side_color: Some("#a68232".to_string()),
             ..Default::default()
         },
         CatSkinConfig {

@@ -7,8 +7,9 @@ import zzmBlinkUrl from './assets/zzm/zzm_blink.png';
 import zzmShyUrl from './assets/zzm/zzm_shy.png';
 import zzmHappyUrl from './assets/zzm/zzm_happy.png';
 import elonIdleUrl from './assets/elon/elon_idle.png';
+import elonTuxIdleUrl from './assets/elon_tux/elon_tux_idle.png';
 
-export type SpriteCharacterId = 'dafeiyu' | 'zzm' | 'elon';
+export type SpriteCharacterId = 'dafeiyu' | 'zzm' | 'elon' | 'elon-tux';
 
 export interface DaFeiYuLayout {
   logicalW: number;
@@ -219,6 +220,58 @@ const SPRITE_PROFILES: Record<SpriteCharacterId, SpriteCharacterProfile> = {
     tailRoot: [0.56, 0.85],
     sleeveStyle: 'blackTee',
     particles: { heart: '🚀', drop: '✨' },
+  },
+  'elon-tux': {
+    nativeW: 640,
+    nativeH: 760,
+    hasTail: false,
+    liveEyes: false,
+    blushEnabled: false,
+    urls: {
+      idle: elonTuxIdleUrl,
+      blink: elonTuxIdleUrl,
+      shy: elonTuxIdleUrl,
+      happy: elonTuxIdleUrl,
+    },
+    metrics: {
+      '108': {
+        charX: 268,
+        baseCharY: 354,
+        drawW: 242,
+        mouseShiftTyping: -88,
+        mouseShiftIdle: -125,
+        typingShiftAmp: 22,
+        maxMouseReach: 96,
+      },
+      '98': {
+        charX: 232,
+        baseCharY: 352,
+        drawW: 238,
+        mouseShiftTyping: -64,
+        mouseShiftIdle: -84,
+        typingShiftAmp: 18,
+        maxMouseReach: 92,
+      },
+      '65': {
+        charX: 192,
+        baseCharY: 344,
+        drawW: 234,
+        mouseShiftTyping: -38,
+        mouseShiftIdle: -38,
+        typingShiftAmp: 13,
+        maxMouseReach: 88,
+      },
+    },
+    eyeCenter: [0.491, 0.292],
+    eyeCoverL: [0.406, 0.305],
+    eyeCoverR: [0.575, 0.300],
+    shoulderL: [0.225, 0.795],
+    shoulderR: [0.785, 0.795],
+    cheekL: [0.390, 0.390],
+    cheekR: [0.600, 0.385],
+    tailRoot: [0.56, 0.85],
+    sleeveStyle: 'blackTee',
+    particles: { heart: '🎩', drop: '✨' },
   },
 };
 

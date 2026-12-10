@@ -111,7 +111,7 @@ export function computeAgentBubbleAnchor(input: AgentBubbleAnchorInput): AgentBu
   const gapAbovePet = Math.max(4, Math.min(7, Math.round(stageH * 0.014)));
   const isDafeiyu = input.catBreed === 'dafeiyu';
   const isZzm = input.catBreed === 'zzm';
-  const isElon = input.catBreed === 'elon';
+  const isElon = input.catBreed === 'elon' || input.catBreed === 'elon-tux';
   const layout = input.keyboardLayout;
 
   let headTopFrac: number;

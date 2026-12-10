@@ -10282,6 +10282,11 @@ mod side_menu_layout_tests {
         assert!(super::should_cancel_handover_stage_on_settings_change(&base, &to_elon));
         assert!(super::should_cancel_handover_stage_on_settings_change(&to_elon, &base));
 
+        let mut to_elon_tux = base.clone();
+        to_elon_tux.cat_breed = "elon-tux".to_string();
+        assert!(super::should_cancel_handover_stage_on_settings_change(&base, &to_elon_tux));
+        assert!(super::should_cancel_handover_stage_on_settings_change(&to_elon_tux, &base));
+
         // Changing scale, layout, render_mode, or disabling lao_wu_handover MUST cancel the stage.
         let mut scaled = pure_switch.clone();
         scaled.scale = 1.25;

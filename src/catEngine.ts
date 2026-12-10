@@ -37,7 +37,7 @@ import { computeBodySpotTransform, computeDesktop2DViewportTransform } from './c
 
 export const LOGICAL_W = 420;
 export const LOGICAL_H = 440;
-export type CatBreed = 'black' | 'ragdoll' | 'dafeiyu' | 'zzm' | 'elon';
+export type CatBreed = 'black' | 'ragdoll' | 'dafeiyu' | 'zzm' | 'elon' | 'elon-tux';
 export {
   DEFAULT_TAIL_KEY_IDS,
   TAIL_KEY_PRESETS,
@@ -1159,7 +1159,7 @@ export class KuroCatEngine {
     const p = Math.max(0, Math.min(1, this.peekAmount));
     const isDafeiyu = this.catBreed === 'dafeiyu';
     const isZzm = this.catBreed === 'zzm';
-    const isElon = this.catBreed === 'elon';
+    const isElon = this.catBreed === 'elon' || this.catBreed === 'elon-tux';
     const isSpritePet = isDafeiyu || isZzm || isElon;
     const headY = this.catTopY + 0.24 * this.catHeight;
     const pivotX = isSpritePet ? this.getDafeiyuPivotX() : this.catCenterX;
@@ -1235,7 +1235,7 @@ export class KuroCatEngine {
     if (this.isSpritePet()) {
       const pivotX = this.getDafeiyuPivotX();
       const isZzm = this.catBreed === 'zzm';
-      const isElon = this.catBreed === 'elon';
+      const isElon = this.catBreed === 'elon' || this.catBreed === 'elon-tux';
       return {
         nose: { x: pivotX, y: isElon ? 170 : isZzm ? 228 : 204, rx: 18, ry: 15 },
         chin: { x: pivotX, y: isElon ? 202 : isZzm ? 256 : 232, rx: 32, ry: 18 },
@@ -1270,7 +1270,7 @@ export class KuroCatEngine {
     if (this.isSpritePet()) {
       if (this.peekAmount > 0.35) {
         const pivotX = this.getDafeiyuPivotX();
-        const pivotY = this.catBreed === 'elon' ? 162 : this.catBreed === 'zzm' ? 204 : 176;
+        const pivotY = this.catBreed === 'elon' || this.catBreed === 'elon-tux' ? 162 : this.catBreed === 'zzm' ? 204 : 176;
         const dx = (lx - pivotX) / 94;
         const dy = (ly - pivotY) / 104;
         if (dx * dx + dy * dy <= 1.0) {
@@ -1593,7 +1593,7 @@ export class KuroCatEngine {
     prevAnyKeyAt: number,
     now: number,
   ): boolean {
-    if (this.catBreed === 'zzm' || this.catBreed === 'elon' || this.tailKeyMode === 'off') return false;
+    if (this.catBreed === 'zzm' || this.catBreed === 'elon' || this.catBreed === 'elon-tux' || this.tailKeyMode === 'off') return false;
     if (this.tailKeyMode === 'custom') {
       return this.tailKeyIdSet.has(spec.id);
     }
@@ -1704,7 +1704,7 @@ export class KuroCatEngine {
     breedId: string,
     skin?: CatSkinConfig | null,
   ): { breed: CatBreed; customSkin: ResolvedSkin | null; species: 'cat' | 'other' } {
-    if (breedId === 'dafeiyu' || breedId === 'zzm' || breedId === 'elon') {
+    if (breedId === 'dafeiyu' || breedId === 'zzm' || breedId === 'elon' || breedId === 'elon-tux') {
       return { breed: breedId, customSkin: null, species: 'other' };
     }
     if ((breedId === 'black' || breedId === 'ragdoll') && (!skin || skin.builtin)) {
@@ -1724,7 +1724,7 @@ export class KuroCatEngine {
     const resolved = this.resolveAppearance(breedId, skin);
     this.catBreed = resolved.breed;
     this.customSkin = resolved.customSkin;
-    if (resolved.breed === 'dafeiyu' || resolved.breed === 'zzm' || resolved.breed === 'elon') {
+    if (resolved.breed === 'dafeiyu' || resolved.breed === 'zzm' || resolved.breed === 'elon' || resolved.breed === 'elon-tux') {
       this.dafeiyu.setCharacter(resolved.breed);
       catAudio.setPurrIntensity(0);
       if (this.treatActive) {
@@ -3310,26 +3310,30 @@ export class KuroCatEngine {
   private getMouseButtonColors(): { left: string; right: string; middle: string } {
     const primary = this.customSkin
       ? this.customSkin.accentColor
-      : this.catBreed === 'elon'
-        ? '#e84c3d'
-        : this.catBreed === 'zzm'
-          ? '#7fd4e0'
-          : this.catBreed === 'dafeiyu'
-            ? '#5cc8ff'
-            : this.catBreed === 'ragdoll'
-              ? '#7ac7ff'
-              : '#d4f044';
+      : this.catBreed === 'elon-tux'
+        ? '#e5c068'
+        : this.catBreed === 'elon'
+          ? '#e84c3d'
+          : this.catBreed === 'zzm'
+            ? '#7fd4e0'
+            : this.catBreed === 'dafeiyu'
+              ? '#5cc8ff'
+              : this.catBreed === 'ragdoll'
+                ? '#7ac7ff'
+                : '#d4f044';
     const scroll = this.customSkin
       ? this.customSkin.accentSideColor
-      : this.catBreed === 'elon'
-        ? '#b52b20'
-        : this.catBreed === 'zzm'
-          ? '#48a4b8'
-          : this.catBreed === 'dafeiyu'
-            ? '#2563eb'
-            : this.catBreed === 'ragdoll'
-              ? '#4690d8'
-              : '#92ba12';
+      : this.catBreed === 'elon-tux'
+        ? '#a68232'
+        : this.catBreed === 'elon'
+          ? '#b52b20'
+          : this.catBreed === 'zzm'
+            ? '#48a4b8'
+            : this.catBreed === 'dafeiyu'
+              ? '#2563eb'
+              : this.catBreed === 'ragdoll'
+                ? '#4690d8'
+                : '#92ba12';
 
     // Pick a high-contrast complementary color for RMB so Left vs Right click are unmistakable on every skin
     const isWarmAccent = /^#(f[a-f0-9][89a-c]|ff[789a-c]|e[89a-f][789a])/i.test(primary);
@@ -7556,26 +7560,30 @@ export class KuroCatEngine {
       if (press > 0.14) {
         topColor = this.customSkin
           ? this.customSkin.accentColor
-          : this.catBreed === 'elon'
-            ? '#e84c3d'
-            : this.catBreed === 'zzm'
-              ? '#7fd4e0'
-              : this.catBreed === 'dafeiyu'
-                ? '#5cc8ff'
-                : this.catBreed === 'ragdoll'
-                  ? '#7ac7ff'
-                  : '#d2f244';
+          : this.catBreed === 'elon-tux'
+            ? '#e5c068'
+            : this.catBreed === 'elon'
+              ? '#e84c3d'
+              : this.catBreed === 'zzm'
+                ? '#7fd4e0'
+                : this.catBreed === 'dafeiyu'
+                  ? '#5cc8ff'
+                  : this.catBreed === 'ragdoll'
+                    ? '#7ac7ff'
+                    : '#d2f244';
         sideColor = this.customSkin
           ? this.customSkin.accentSideColor
-          : this.catBreed === 'elon'
-            ? '#b52b20'
-            : this.catBreed === 'zzm'
-              ? '#48a4b8'
-              : this.catBreed === 'dafeiyu'
-                ? '#2563eb'
-                : this.catBreed === 'ragdoll'
-                  ? '#4690d8'
-                  : '#8cb014';
+          : this.catBreed === 'elon-tux'
+            ? '#a68232'
+            : this.catBreed === 'elon'
+              ? '#b52b20'
+              : this.catBreed === 'zzm'
+                ? '#48a4b8'
+                : this.catBreed === 'dafeiyu'
+                  ? '#2563eb'
+                  : this.catBreed === 'ragdoll'
+                    ? '#4690d8'
+                    : '#8cb014';
       } else if (isTailSelected) {
         topColor = pickerAccentTop;
         sideColor = pickerAccentSide;
@@ -7665,9 +7673,9 @@ export class KuroCatEngine {
     };
 
     const pickerAccentTop =
-      this.catBreed === 'elon' ? '#e84c3d' : this.catBreed === 'zzm' ? '#7fd4e0' : this.catBreed === 'dafeiyu' ? '#5cc8ff' : this.catBreed === 'ragdoll' ? '#7ac7ff' : '#c8f538';
+      this.catBreed === 'elon-tux' ? '#e5c068' : this.catBreed === 'elon' ? '#e84c3d' : this.catBreed === 'zzm' ? '#7fd4e0' : this.catBreed === 'dafeiyu' ? '#5cc8ff' : this.catBreed === 'ragdoll' ? '#7ac7ff' : '#c8f538';
     const pickerAccentSide =
-      this.catBreed === 'elon' ? '#b52b20' : this.catBreed === 'zzm' ? '#48a4b8' : this.catBreed === 'dafeiyu' ? '#2563eb' : this.catBreed === 'ragdoll' ? '#4690d8' : '#8cb014';
+      this.catBreed === 'elon-tux' ? '#a68232' : this.catBreed === 'elon' ? '#b52b20' : this.catBreed === 'zzm' ? '#48a4b8' : this.catBreed === 'dafeiyu' ? '#2563eb' : this.catBreed === 'ragdoll' ? '#4690d8' : '#8cb014';
 
     if (!this.tailPickerActive) {
       // Cache the entire static keyboard (chassis + Gaussian shadowBlur + all 65/108 unpressed keycaps & legends)
