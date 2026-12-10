@@ -113,10 +113,10 @@ function syncObsAgentBubbleLayout(): void {
   const peek = engine.getPeekEdge();
   agentBubbleEl.dataset.peek = peek;
   const stageH = Math.max(1, window.innerHeight);
-  const breedId = overrideBreed || currentSettings.catBreed || 'zzm';
+  const breedId = overrideBreed || currentSettings.catBreed || 'elon';
   const activeCat =
     catList.find((c) => c.id === breedId) ??
-    catList.find((c) => c.id === 'zzm') ??
+    catList.find((c) => c.id === 'elon') ??
     catList[0];
   const anchor = computeAgentBubbleAnchor({
     stageHeight: stageH,
@@ -223,7 +223,7 @@ let resolvedObsLocale: string | null = null;
 let currentSettings: ObsAppSettings = {
   scale: 1,
   showKeyBubbles: true,
-  catBreed: 'zzm',
+  catBreed: 'elon',
   keyboardLayout: '65',
   keyboardOrientation: 'cat',
   tailKeyMode: 'smart',
@@ -458,7 +458,7 @@ function syncObs3D(
 }
 
 function applyState(): void {
-  const breedId = overrideBreed || currentSettings.catBreed || 'zzm';
+  const breedId = overrideBreed || currentSettings.catBreed || 'elon';
   const activeCat = catList.find((c) => c.id === breedId) ?? catList[0];
   const layout: KeyboardLayoutId =
     overrideLayout || normalizeKeyboardLayout(currentSettings.keyboardLayout);
@@ -508,7 +508,7 @@ function applyState(): void {
 
   syncChromaAppearance();
   engine.showKeyBubbles = showBubbles;
-  const nextObsId = activeCat?.id || 'zzm';
+  const nextObsId = activeCat?.id || 'elon';
   const prevObsId = appliedObsCatId;
   const prevObsSkin = appliedObsCatSkin;
   const obsBreedChanged = prevObsId !== null && prevObsId !== nextObsId;
@@ -693,7 +693,7 @@ async function connectTauriLive(): Promise<void> {
         const prev = gamepadActive;
         gamepadActive = Boolean(p.active);
         if (gamepadActive !== prev) applyState();
-        const breedId = overrideBreed || currentSettings.catBreed || 'zzm';
+        const breedId = overrideBreed || currentSettings.catBreed || 'elon';
         const activeCat = catList.find((c) => c.id === breedId) ?? catList[0];
         if (computeObsGamepadOn(activeCat)) {
           if (active3d && engine3d) engine3d.onGamepadState(p);
@@ -871,7 +871,7 @@ function connectStream(): void {
       const prev = gamepadActive;
       gamepadActive = Boolean(parsed?.active);
       if (gamepadActive !== prev) applyState();
-      const breedId = overrideBreed || currentSettings.catBreed || 'zzm';
+      const breedId = overrideBreed || currentSettings.catBreed || 'elon';
       const activeCat = catList.find((c) => c.id === breedId) ?? catList[0];
       if (computeObsGamepadOn(activeCat)) {
         if (active3d && engine3d) engine3d.onGamepadState(parsed);

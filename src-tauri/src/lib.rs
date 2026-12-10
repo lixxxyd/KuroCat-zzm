@@ -1664,7 +1664,7 @@ async fn update_settings(app: AppHandle, mut patch: AppSettings) -> Result<AppSe
         patch.cat_breed = if cat_exists(&clean_breed) {
             clean_breed
         } else {
-            "zzm".to_string()
+            "elon".to_string()
         };
         if patch.mcp_port == 0 {
             patch.mcp_port = 27420;
@@ -4485,7 +4485,7 @@ pub fn apply_breed_and_save(app: &AppHandle, breed: &str) {
     let normalized = if cat_exists(&clean) {
         clean
     } else {
-        "zzm".to_string()
+        "elon".to_string()
     };
     let state = app.state::<AppState>();
     let updated = {
@@ -10276,6 +10276,11 @@ mod side_menu_layout_tests {
         to_zzm.cat_breed = "zzm".to_string();
         assert!(super::should_cancel_handover_stage_on_settings_change(&base, &to_zzm));
         assert!(super::should_cancel_handover_stage_on_settings_change(&to_zzm, &base));
+
+        let mut to_elon = base.clone();
+        to_elon.cat_breed = "elon".to_string();
+        assert!(super::should_cancel_handover_stage_on_settings_change(&base, &to_elon));
+        assert!(super::should_cancel_handover_stage_on_settings_change(&to_elon, &base));
 
         // Changing scale, layout, render_mode, or disabling lao_wu_handover MUST cancel the stage.
         let mut scaled = pure_switch.clone();

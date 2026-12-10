@@ -6,8 +6,9 @@ import zzmIdleUrl from './assets/zzm/zzm_idle.png';
 import zzmBlinkUrl from './assets/zzm/zzm_blink.png';
 import zzmShyUrl from './assets/zzm/zzm_shy.png';
 import zzmHappyUrl from './assets/zzm/zzm_happy.png';
+import elonIdleUrl from './assets/elon/elon_idle.png';
 
-export type SpriteCharacterId = 'dafeiyu' | 'zzm';
+export type SpriteCharacterId = 'dafeiyu' | 'zzm' | 'elon';
 
 export interface DaFeiYuLayout {
   logicalW: number;
@@ -46,6 +47,8 @@ interface SpriteCharacterProfile {
   nativeW: number;
   nativeH: number;
   hasTail: boolean;
+  liveEyes: boolean;
+  blushEnabled: boolean;
   urls: Record<'idle' | 'blink' | 'shy' | 'happy', string>;
   metrics: Record<'65' | '98' | '108', LayoutMetrics>;
   eyeCenter: readonly [number, number];
@@ -56,7 +59,7 @@ interface SpriteCharacterProfile {
   cheekL: readonly [number, number];
   cheekR: readonly [number, number];
   tailRoot: readonly [number, number];
-  sleeveStyle: 'sailor' | 'whiteWrap';
+  sleeveStyle: 'sailor' | 'whiteWrap' | 'blackTee';
   particles: { heart: string; drop: string };
 }
 
@@ -65,6 +68,8 @@ const SPRITE_PROFILES: Record<SpriteCharacterId, SpriteCharacterProfile> = {
     nativeW: 224,
     nativeH: 278,
     hasTail: true,
+    liveEyes: true,
+    blushEnabled: true,
     urls: {
       idle: idleUrl,
       blink: blinkUrl,
@@ -115,6 +120,8 @@ const SPRITE_PROFILES: Record<SpriteCharacterId, SpriteCharacterProfile> = {
     nativeW: 768,
     nativeH: 816,
     hasTail: false,
+    liveEyes: true,
+    blushEnabled: true,
     urls: {
       idle: zzmIdleUrl,
       blink: zzmBlinkUrl,
@@ -160,6 +167,58 @@ const SPRITE_PROFILES: Record<SpriteCharacterId, SpriteCharacterProfile> = {
     tailRoot: [0.56, 0.85],
     sleeveStyle: 'whiteWrap',
     particles: { heart: '💛', drop: '✨' },
+  },
+  elon: {
+    nativeW: 768,
+    nativeH: 784,
+    hasTail: false,
+    liveEyes: false,
+    blushEnabled: false,
+    urls: {
+      idle: elonIdleUrl,
+      blink: elonIdleUrl,
+      shy: elonIdleUrl,
+      happy: elonIdleUrl,
+    },
+    metrics: {
+      '108': {
+        charX: 268,
+        baseCharY: 350,
+        drawW: 274,
+        mouseShiftTyping: -88,
+        mouseShiftIdle: -125,
+        typingShiftAmp: 22,
+        maxMouseReach: 96,
+      },
+      '98': {
+        charX: 232,
+        baseCharY: 348,
+        drawW: 270,
+        mouseShiftTyping: -64,
+        mouseShiftIdle: -84,
+        typingShiftAmp: 18,
+        maxMouseReach: 92,
+      },
+      '65': {
+        charX: 192,
+        baseCharY: 338,
+        drawW: 266,
+        mouseShiftTyping: -38,
+        mouseShiftIdle: -38,
+        typingShiftAmp: 13,
+        maxMouseReach: 88,
+      },
+    },
+    eyeCenter: [0.520, 0.311],
+    eyeCoverL: [0.435, 0.330],
+    eyeCoverR: [0.595, 0.325],
+    shoulderL: [0.255, 0.785],
+    shoulderR: [0.715, 0.785],
+    cheekL: [0.430, 0.395],
+    cheekR: [0.600, 0.390],
+    tailRoot: [0.56, 0.85],
+    sleeveStyle: 'blackTee',
+    particles: { heart: '🚀', drop: '✨' },
   },
 };
 
@@ -1110,7 +1169,7 @@ export class DaFeiYuRenderer {
       ctx.drawImage(img, -g.drawW * 0.5, -g.drawH + g.pivotOff, g.drawW, g.drawH);
 
       // Live2D eye gaze toward mouse/keyboard when eyes are open
-      if (exprKey === 'idle') {
+      if (exprKey === 'idle' && profile.liveEyes) {
         ctx.save();
         ctx.translate(-g.drawW * 0.5, -g.drawH + g.pivotOff);
         ctx.scale(g.drawW / profile.nativeW, g.drawH / profile.nativeH);
@@ -1123,7 +1182,7 @@ export class DaFeiYuRenderer {
       }
 
       // Soft natural watercolor cheek blush strictly BELOW eyes
-      if (this.blushLevel > 0.08) {
+      if (profile.blushEnabled && this.blushLevel > 0.08) {
         const cheeks = [
           { x: (profile.cheekL[0] - 0.5) * g.drawW, y: profile.cheekL[1] * g.drawH - g.drawH + g.pivotOff },
           { x: (profile.cheekR[0] - 0.5) * g.drawW, y: profile.cheekR[1] * g.drawH - g.drawH + g.pivotOff },
@@ -1487,9 +1546,12 @@ export class DaFeiYuRenderer {
     const wristDist = Math.max(14, len - 9);
     const wx = sx + ux * wristDist;
     const wy = sy + uy * wristDist;
-    const isWhiteWrap = this.profile.sleeveStyle === 'whiteWrap';
-    const rSh = isWhiteWrap ? 8.6 : 9.2;
-    const rCuff = isWhiteWrap ? 10.6 : 12.0;
+    const sleeveStyle = this.profile.sleeveStyle;
+    const isWhiteWrap = sleeveStyle === 'whiteWrap';
+    const isBlackTee = sleeveStyle === 'blackTee';
+    const isPlainCuff = isWhiteWrap || isBlackTee;
+    const rSh = isPlainCuff ? 8.6 : 9.2;
+    const rCuff = isPlainCuff ? 10.6 : 12.0;
     const midX = (sx + wx) * 0.5 + nx * (sgn * 2.5);
     const midY = (sy + wy) * 0.5 + ny * (sgn * 2.5);
 
@@ -1499,6 +1561,10 @@ export class DaFeiYuRenderer {
       grad.addColorStop(0, '#fcfcfd');
       grad.addColorStop(0.65, '#f4f5f8');
       grad.addColorStop(1, '#e6e9ef');
+    } else if (isBlackTee) {
+      grad.addColorStop(0, '#1c1c20');
+      grad.addColorStop(0.65, '#141417');
+      grad.addColorStop(1, '#0f0f12');
     } else {
       grad.addColorStop(0, '#1f223b');
       grad.addColorStop(0.65, '#272b4b');
@@ -1507,9 +1573,9 @@ export class DaFeiYuRenderer {
 
     ctx.beginPath();
     ctx.moveTo(sx + nx * rSh, sy + ny * rSh);
-    ctx.quadraticCurveTo(midX + nx * (isWhiteWrap ? 9.8 : 11.0), midY + ny * (isWhiteWrap ? 9.8 : 11.0), wx + nx * rCuff, wy + ny * rCuff);
+    ctx.quadraticCurveTo(midX + nx * (isPlainCuff ? 9.8 : 11.0), midY + ny * (isPlainCuff ? 9.8 : 11.0), wx + nx * rCuff, wy + ny * rCuff);
     ctx.lineTo(wx - nx * rCuff, wy - ny * rCuff);
-    ctx.quadraticCurveTo(midX - nx * (isWhiteWrap ? 9.8 : 11.0), midY - ny * (isWhiteWrap ? 9.8 : 11.0), sx - nx * rSh, sy - ny * rSh);
+    ctx.quadraticCurveTo(midX - nx * (isPlainCuff ? 9.8 : 11.0), midY - ny * (isPlainCuff ? 9.8 : 11.0), sx - nx * rSh, sy - ny * rSh);
     ctx.closePath();
     ctx.fillStyle = grad;
     ctx.fill();
@@ -1518,27 +1584,27 @@ export class DaFeiYuRenderer {
     ctx.arc(sx, sy, rSh, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = isWhiteWrap ? '#484747' : '#181a2e';
-    ctx.lineWidth = isWhiteWrap ? 2.2 : 2.4;
+    ctx.strokeStyle = isWhiteWrap ? '#484747' : isBlackTee ? '#08080a' : '#181a2e';
+    ctx.lineWidth = isPlainCuff ? 2.1 : 2.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(sx + nx * rSh, sy + ny * rSh);
-    ctx.quadraticCurveTo(midX + nx * (isWhiteWrap ? 9.8 : 11.0), midY + ny * (isWhiteWrap ? 9.8 : 11.0), wx + nx * rCuff, wy + ny * rCuff);
+    ctx.quadraticCurveTo(midX + nx * (isPlainCuff ? 9.8 : 11.0), midY + ny * (isPlainCuff ? 9.8 : 11.0), wx + nx * rCuff, wy + ny * rCuff);
     ctx.moveTo(sx - nx * rSh, sy - ny * rSh);
-    ctx.quadraticCurveTo(midX - nx * (isWhiteWrap ? 9.8 : 11.0), midY - ny * (isWhiteWrap ? 9.8 : 11.0), wx - nx * rCuff, wy - ny * rCuff);
-    if (isWhiteWrap) {
+    ctx.quadraticCurveTo(midX - nx * (isPlainCuff ? 9.8 : 11.0), midY - ny * (isPlainCuff ? 9.8 : 11.0), wx - nx * rCuff, wy - ny * rCuff);
+    if (isPlainCuff) {
       ctx.moveTo(wx + nx * rCuff, wy + ny * rCuff);
       ctx.lineTo(wx - nx * rCuff, wy - ny * rCuff);
     }
     ctx.stroke();
 
-    if (isWhiteWrap) {
-      // Subtle grey inner fold line matching the white cross-wrap top
+    if (isPlainCuff) {
+      // Subtle cuff hem line matching white wrap or matte black tee
       const trimDist = Math.max(8, wristDist - 4.5);
       ctx.save();
       ctx.translate(sx + ux * trimDist, sy + uy * trimDist);
       ctx.rotate(ang + Math.PI / 2);
-      ctx.strokeStyle = 'rgba(150, 156, 168, 0.72)';
+      ctx.strokeStyle = isBlackTee ? 'rgba(115, 118, 128, 0.48)' : 'rgba(150, 156, 168, 0.72)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(-rCuff + 2, 0);
@@ -1584,8 +1650,8 @@ export class DaFeiYuRenderer {
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(ang);
-    ctx.fillStyle = isWhiteWrap ? '#ffe8e0' : '#fde7df';
-    ctx.strokeStyle = isWhiteWrap ? '#484747' : '#3d2c35';
+    ctx.fillStyle = isBlackTee ? '#f2c9b4' : isWhiteWrap ? '#ffe8e0' : '#fde7df';
+    ctx.strokeStyle = isBlackTee ? '#3d2e28' : isWhiteWrap ? '#484747' : '#3d2c35';
     ctx.lineWidth = 2.0;
     ctx.beginPath();
     ctx.ellipse(0, 0, 8.4 * (1 + squash * 0.14), 8.2 * (1 - squash * 0.10), 0, 0, Math.PI * 2);
@@ -1616,7 +1682,10 @@ export class DaFeiYuRenderer {
 
     const dir = isLeft ? 1 : -1;
     const slide = (1 - Math.min(1, peekP)) * 24;
-    const isWhiteWrap = this.profile.sleeveStyle === 'whiteWrap';
+    const sleeveStyle = this.profile.sleeveStyle;
+    const isWhiteWrap = sleeveStyle === 'whiteWrap';
+    const isBlackTee = sleeveStyle === 'blackTee';
+    const isPlainCuff = isWhiteWrap || isBlackTee;
 
     ctx.save();
     ctx.globalAlpha *= alpha;
@@ -1640,6 +1709,10 @@ export class DaFeiYuRenderer {
         sleeveGrad.addColorStop(0, '#fcfcfd');
         sleeveGrad.addColorStop(0.55, '#f2f4f7');
         sleeveGrad.addColorStop(1, '#e5e8ef');
+      } else if (isBlackTee) {
+        sleeveGrad.addColorStop(0, '#1c1c20');
+        sleeveGrad.addColorStop(0.55, '#141417');
+        sleeveGrad.addColorStop(1, '#0f0f12');
       } else {
         sleeveGrad.addColorStop(0, '#1f223b');
         sleeveGrad.addColorStop(0.55, '#272b4b');
@@ -1655,7 +1728,7 @@ export class DaFeiYuRenderer {
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = isWhiteWrap ? '#484747' : '#181a2e';
+      ctx.strokeStyle = isWhiteWrap ? '#484747' : isBlackTee ? '#08080a' : '#181a2e';
       ctx.lineWidth = 2.2;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -1664,14 +1737,14 @@ export class DaFeiYuRenderer {
       ctx.quadraticCurveTo(-4, -10.2, 5.2, -11.4);
       ctx.moveTo(-18, 9.4);
       ctx.quadraticCurveTo(-4, 10.2, 5.2, 11.4);
-      if (isWhiteWrap) {
+      if (isPlainCuff) {
         ctx.moveTo(5.2, -11.4);
         ctx.lineTo(5.2, 11.4);
       }
       ctx.stroke();
 
-      if (isWhiteWrap) {
-        ctx.strokeStyle = 'rgba(150, 156, 168, 0.78)';
+      if (isPlainCuff) {
+        ctx.strokeStyle = isBlackTee ? 'rgba(115, 118, 128, 0.52)' : 'rgba(150, 156, 168, 0.78)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(1.5, -9.8);
@@ -1704,22 +1777,22 @@ export class DaFeiYuRenderer {
       }
 
       // Plump round peach chibi hand gripping inward onto the screen
-      ctx.fillStyle = isWhiteWrap ? '#ffe8e0' : '#fde7df';
-      ctx.strokeStyle = isWhiteWrap ? '#484747' : '#3d2c35';
+      ctx.fillStyle = isBlackTee ? '#f2c9b4' : isWhiteWrap ? '#ffe8e0' : '#fde7df';
+      ctx.strokeStyle = isBlackTee ? '#3d2e28' : isWhiteWrap ? '#484747' : '#3d2c35';
       ctx.lineWidth = 2.0;
       ctx.beginPath();
-      ctx.ellipse(isWhiteWrap ? 12.2 : 14.0, 0, 8.2, 7.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(isPlainCuff ? 12.2 : 14.0, 0, 8.2, 7.8, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = 'rgba(235, 168, 158, 0.24)';
       ctx.beginPath();
-      ctx.ellipse(isWhiteWrap ? 13.0 : 14.8, 3.0, 5.2, 2.4, 0.12, 0, Math.PI * 2);
+      ctx.ellipse(isPlainCuff ? 13.0 : 14.8, 3.0, 5.2, 2.4, 0.12, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
       ctx.beginPath();
-      ctx.arc(isWhiteWrap ? 10.2 : 12.0, -2.3, 2.2, 0, Math.PI * 2);
+      ctx.arc(isPlainCuff ? 10.2 : 12.0, -2.3, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();

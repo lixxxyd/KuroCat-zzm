@@ -111,11 +111,14 @@ export function computeAgentBubbleAnchor(input: AgentBubbleAnchorInput): AgentBu
   const gapAbovePet = Math.max(4, Math.min(7, Math.round(stageH * 0.014)));
   const isDafeiyu = input.catBreed === 'dafeiyu';
   const isZzm = input.catBreed === 'zzm';
+  const isElon = input.catBreed === 'elon';
   const layout = input.keyboardLayout;
 
   let headTopFrac: number;
   if (input.peekEdge === 'left' || input.peekEdge === 'right') {
-    headTopFrac = isZzm ? 0.265 : isDafeiyu ? 0.285 : 0.275;
+    headTopFrac = isZzm || isElon ? 0.265 : isDafeiyu ? 0.285 : 0.275;
+  } else if (isElon) {
+    headTopFrac = layout === '108' ? 0.165 : layout === '98' ? 0.170 : 0.172;
   } else if (isZzm) {
     headTopFrac = layout === '108' ? 0.160 : layout === '98' ? 0.165 : 0.162;
   } else if (isDafeiyu) {

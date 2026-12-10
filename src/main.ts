@@ -201,7 +201,7 @@ let settings: AppSettings = {
   pauseHotkey: 'Alt+Shift+P',
   autostart: false,
   autostartAdmin: false,
-  catBreed: 'zzm',
+  catBreed: 'elon',
   laoWuHandover: true,
   mcpEnabled: true,
   mcpPort: 27420,
@@ -1066,7 +1066,7 @@ function syncEngine3DState(): void {
 function syncEngine2DState(): void {
   if (!engine) return;
   const activeCat = catList.find((c) => c.id === settings.catBreed) ?? catList[0];
-  const nextCatId = activeCat?.id || 'zzm';
+  const nextCatId = activeCat?.id || 'elon';
   const kbLayout: KeyboardLayoutId = normalizeKeyboardLayout(settings.keyboardLayout);
   const kbOrient: KeyboardOrientation = settings.keyboardOrientation === 'viewer' ? 'viewer' : 'cat';
   const tailMode: TailKeyMode =
@@ -1543,7 +1543,7 @@ function syncMenuUI(): void {
     menuEl.querySelectorAll<HTMLButtonElement>('[data-collar]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.collar === collarColor);
     });
-    const curBreedId = (settings.catBreed || 'zzm').trim();
+    const curBreedId = (settings.catBreed || 'elon').trim();
     const activeTagEntry: CatNameTagEntry = resolveCatNameTagEntry(
       curBreedId,
       settings.catNameTags,
@@ -1651,7 +1651,7 @@ function syncMenuUI(): void {
   if (engine) {
     engine.showKeyBubbles = settings.showKeyBubbles;
   }
-  const nextCatId = activeCat?.id || 'zzm';
+  const nextCatId = activeCat?.id || 'elon';
   const prevCatId = appliedCatId;
   const prevCatSkin = appliedCatSkin;
   const breedChanged = prevCatId !== null && prevCatId !== nextCatId;
@@ -3645,7 +3645,7 @@ async function bootstrap(): Promise<void> {
     const flush = () => {
       nameTagDebounceTimer = null;
       if (!nameTagInputEl) return;
-      const curId = (settings.catBreed || 'zzm').trim();
+      const curId = (settings.catBreed || 'elon').trim();
       if (isSpritePetId(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
@@ -3685,7 +3685,7 @@ async function bootstrap(): Promise<void> {
 
   bindInlineMenuActionListeners = () => {
   nameTagSwitch?.addEventListener('change', () => {
-    const id = settings.catBreed || 'zzm';
+    const id = settings.catBreed || 'elon';
     const cat = catList.find((c) => c.id === id);
     const entry = resolveCatNameTagEntry(id, settings.catNameTags, cat?.name, cat?.builtin !== false);
     void applySettingsPatch({
@@ -3744,7 +3744,7 @@ async function bootstrap(): Promise<void> {
       if (nameTagInputEl) {
         nameTagInputEl.value = '';
       }
-      const curId = (settings.catBreed || 'zzm').trim();
+      const curId = (settings.catBreed || 'elon').trim();
       if (isSpritePetId(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
@@ -3824,7 +3824,7 @@ async function bootstrap(): Promise<void> {
 
     const tagMatAttr = target.dataset.tagmat;
     if (isNameTagMaterial(tagMatAttr)) {
-      const curId = (settings.catBreed || 'zzm').trim();
+      const curId = (settings.catBreed || 'elon').trim();
       if (!isSpritePetId(curId)) {
         const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
         const curEntry = resolveCatNameTagEntry(

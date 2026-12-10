@@ -555,7 +555,7 @@ function applySettings(payload: AndroidSettingsPayload): void {
   }
 
   const prevSkin = currentSkin;
-  const breedId = payload.catBreed || lastBreedId || 'zzm';
+  const breedId = payload.catBreed || lastBreedId || 'elon';
   const skin = BUILTIN_WEB_CATS.find((c) => c.id === breedId) ?? BUILTIN_WEB_CATS[0];
   currentSkin = skin;
   let needsResize = false;

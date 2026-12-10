@@ -195,7 +195,7 @@ let settings: AppSettings = {
   pauseHotkey: 'Alt+Shift+P',
   autostart: true,
   autostartAdmin: false,
-  catBreed: 'zzm',
+  catBreed: 'elon',
   laoWuHandover: true,
   mcpEnabled: true,
   mcpPort: 27420,
@@ -916,7 +916,7 @@ function syncUI(): void {
   });
 
   const isDafeiyu = isSpritePetId(settings.catBreed);
-  const curBreedId = (settings.catBreed || 'zzm').trim();
+  const curBreedId = (settings.catBreed || 'elon').trim();
   const activeTagEntry: CatNameTagEntry = resolveCatNameTagEntry(
     curBreedId,
     settings.catNameTags,
@@ -1311,7 +1311,7 @@ async function bootstrap(): Promise<void> {
 
       const tagMatAttr = target.dataset.tagmat;
       if (isNameTagMaterial(tagMatAttr)) {
-        const curId = (settings.catBreed || 'zzm').trim();
+        const curId = (settings.catBreed || 'elon').trim();
         if (!isSpritePetId(curId)) {
           const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
           const curEntry = resolveCatNameTagEntry(
@@ -1609,7 +1609,7 @@ async function bootstrap(): Promise<void> {
     }
     const flush = () => {
       nameTagDebounceTimer = null;
-      const curId = (settings.catBreed || 'zzm').trim();
+      const curId = (settings.catBreed || 'elon').trim();
       if (isSpritePetId(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
@@ -1649,7 +1649,7 @@ async function bootstrap(): Promise<void> {
   nameTagSwitch?.addEventListener('change', () => {
     const hidden = !nameTagSwitch.checked;
     void initReadyPromise.then(() => {
-      const id = settings.catBreed || 'zzm';
+      const id = settings.catBreed || 'elon';
       const cat = catList.find((c) => c.id === id);
       const entry = resolveCatNameTagEntry(id, settings.catNameTags, cat?.name, cat?.builtin !== false);
       return applySettingsPatch({
@@ -1708,7 +1708,7 @@ async function bootstrap(): Promise<void> {
       if (nameTagInputEl) {
         nameTagInputEl.value = '';
       }
-      const curId = (settings.catBreed || 'zzm').trim();
+      const curId = (settings.catBreed || 'elon').trim();
       if (isSpritePetId(curId)) return;
       const activeCat = catList.find((c) => c.id === curId) ?? catList[0];
       const curEntry = resolveCatNameTagEntry(
@@ -1806,7 +1806,7 @@ async function bootstrap(): Promise<void> {
     const qNameTag = params.get('nametag');
     const qTagMat = params.get('tagmat');
     if (qNameTag !== null || isNameTagMaterial(qTagMat)) {
-      const targetId = (settings.catBreed || 'zzm').trim();
+      const targetId = (settings.catBreed || 'elon').trim();
       const baseEntry = resolveCatNameTagEntry(targetId, settings.catNameTags);
       const nextName = qNameTag !== null ? sanitizeTagName(qNameTag) : baseEntry.name;
       const nextMat = isNameTagMaterial(qTagMat) ? qTagMat : baseEntry.material;

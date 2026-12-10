@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 fn default_cat_breed() -> String {
-    "zzm".to_string()
+    "elon".to_string()
 }
 
 fn default_lao_wu_handover() -> bool {
@@ -1473,6 +1473,7 @@ mod tests {
         assert_eq!(default_cat_tag_name("siamese"), "煤球");
         assert_eq!(default_cat_tag_name("dafeiyu"), "");
         assert_eq!(default_cat_tag_name("zzm"), "");
+        assert_eq!(default_cat_tag_name("elon"), "");
         assert_eq!(default_cat_tag_name_for_locale("black", "en-US"), "Kuro");
         assert_eq!(default_cat_tag_name_for_locale("ragdoll", "en-US"), "Latte");
         assert_eq!(default_cat_tag_name_for_locale("orange-tabby", "en-US"), "Mango");
@@ -1482,6 +1483,7 @@ mod tests {
         assert_eq!(default_cat_tag_name_for_locale("ragdoll", "zh-TW"), "朵朵");
         assert_eq!(default_cat_tag_name_for_locale("dafeiyu", "en-US"), "");
         assert_eq!(default_cat_tag_name_for_locale("zzm", "en-US"), "");
+        assert_eq!(default_cat_tag_name_for_locale("elon", "en-US"), "");
         assert_eq!(normalize_name_tag_text("  小煤球  "), "小煤球");
         assert_eq!(normalize_name_tag_text("  Kuro   Cat  "), "Kuro Cat");
         assert_eq!(normalize_name_tag_text("一二三四五六七八九十"), "一二三四五六七八");
@@ -1524,9 +1526,18 @@ mod tests {
                 material: "silver".to_string(),
             },
         );
+        s.cat_name_tags.insert(
+            "elon".to_string(),
+            CatNameTagEntry {
+                hidden: false,
+                name: "ignored".to_string(),
+                material: "silver".to_string(),
+            },
+        );
         s.cat_name_tags = normalize_cat_name_tags(s.cat_name_tags);
         assert!(!s.cat_name_tags.contains_key("dafeiyu"));
         assert!(!s.cat_name_tags.contains_key("zzm"));
+        assert!(!s.cat_name_tags.contains_key("elon"));
         let saved = serde_json::to_value(&s).unwrap();
         assert_eq!(saved["catNameTags"]["black"]["name"].as_str(), Some("Kuro"));
         assert_eq!(saved["catNameTags"]["ragdoll"]["material"].as_str(), Some("rose"));

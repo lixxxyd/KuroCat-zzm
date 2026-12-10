@@ -2,6 +2,27 @@ import type { CatSkinConfig } from './catSkins';
 
 export const BUILTIN_WEB_CATS: CatSkinConfig[] = [
   {
+    id: 'elon',
+    name: '马斯克',
+    emoji: '🚀',
+    builtin: true,
+    furColor: '#161618',
+    furSecondaryColor: '#26262a',
+    outlineColor: '#09090b',
+    pattern: 'solid',
+    eyeColorTop: '#e84c3d',
+    eyeColorBottom: '#ff7a6b',
+    pupilColor: '#1a1514',
+    eyeCatchlight: true,
+    squintColor: '#1a1514',
+    armColor: '#161618',
+    pawColor: '#f2c9b4',
+    pawOutlineColor: '#3d2e28',
+    accentColor: '#e84c3d',
+    accentSideColor: '#b52b20',
+    spots: [],
+  },
+  {
     id: 'zzm',
     name: 'zzm',
     emoji: '✨',

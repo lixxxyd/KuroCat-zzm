@@ -880,7 +880,7 @@ pub fn update_settings(app: &AppHandle, mut patch: AppSettings) -> AppSettings {
     patch.cat_breed = if cat_exists(&clean_breed) {
         clean_breed
     } else {
-        "zzm".to_string()
+        "elon".to_string()
     };
     if patch.mcp_port == 0 {
         patch.mcp_port = 27420;
@@ -3006,6 +3006,10 @@ mod tests {
         let mut next_zzm = prev.clone();
         next_zzm.cat_breed = "zzm".to_string();
         assert!(should_cancel_handover_stage_on_settings_change(&prev, &next_zzm));
+
+        let mut next_elon = prev.clone();
+        next_elon.cat_breed = "elon".to_string();
+        assert!(should_cancel_handover_stage_on_settings_change(&prev, &next_elon));
 
         let mut next_scale = prev.clone();
         next_scale.cat_breed = "orange".to_string();
